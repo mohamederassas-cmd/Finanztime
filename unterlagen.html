@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unterlagen für Ihre Finanzierung · Finanztime</title>
+<meta name="description" content="Checkliste: Welche Unterlagen die Bank für Ihre Baufinanzierung sehen will. Für Angestellte, Selbständige und das Kaufobjekt. Zum Abhaken und als PDF.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#080C20', deep:'#0C1130', navy:'#11173A', peri:'#8DA2D8', halb:'#5A6BA8', rot:'#E5323C', paper:'#F2F4FE', mute:'#9AA5CF' },
+  fontFamily: { display:['Newsreader','Georgia','serif'], sans:['"Hanken Grotesk"','system-ui','sans-serif'], mono:['"Spline Sans Mono"','ui-monospace','monospace'] },
+}}}
+</script>
+<style>
+  :root { --rot:#E5323C; --peri:#8DA2D8; }
+  html { background:#080C20; }
+  body { font-family:'Hanken Grotesk',system-ui,sans-serif; color:#F2F4FE; line-height:1.7;
+    background:
+      radial-gradient(90% 60% at 15% -5%, rgba(55,48,127,.30) 0%, rgba(8,12,32,0) 60%),
+      radial-gradient(70% 50% at 95% 10%, rgba(17,23,58,.75) 0%, rgba(8,12,32,0) 65%),
+      #080C20;
+    background-attachment:fixed; }
+  ::selection { background:rgba(229,50,60,.35); }
+  .display { font-family:'Newsreader',Georgia,serif; letter-spacing:-0.03em; font-variation-settings:'opsz' 72; }
+
+  /* ---------- buttons ---------- */
+  .btn { position:relative; display:inline-flex; align-items:center; gap:.6rem; cursor:pointer;
+    border-radius:9999px; font-weight:600; transition:transform .25s cubic-bezier(.22,1,.36,1), background-color .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .btn:active { transform:scale(.97); }
+  .btn:focus-visible { outline:2px solid #8DA2D8; outline-offset:3px; }
+  .btn-rot { background:#E5323C; color:#fff;
+    box-shadow:0 10px 30px -10px rgba(229,50,60,.65), 0 1px 0 rgba(255,255,255,.18) inset; }
+  .btn-rot:hover { background:#F04750; transform:translateY(-2px);
+    box-shadow:0 16px 40px -12px rgba(229,50,60,.8), 0 1px 0 rgba(255,255,255,.22) inset; }
+  .btn-ghost { background:rgba(141,162,216,.08); color:#F2F4FE; border:1px solid rgba(141,162,216,.35); backdrop-filter:blur(8px); }
+  .btn-ghost:hover { background:rgba(141,162,216,.16); border-color:rgba(141,162,216,.6); transform:translateY(-2px); }
+  .link-quiet { color:#9AA5CF; transition:color .2s ease; }
+  .link-quiet:hover { color:#F2F4FE; }
+  .link-quiet:focus-visible { outline:2px solid #8DA2D8; outline-offset:3px; border-radius:4px; }
+
+  /* ---------- surfaces ---------- */
+  .glass { background:rgba(17,23,58,.55); border:1px solid rgba(141,162,216,.16); backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 rgba(141,162,216,.08) inset, 0 24px 60px -24px rgba(4,6,18,.8); }
+  .opt { border:1px solid rgba(141,162,216,.2); background:rgba(17,23,58,.4); cursor:pointer; user-select:none;
+    transition:transform .25s cubic-bezier(.22,1,.36,1), border-color .25s ease, background-color .25s ease, box-shadow .25s ease; }
+  .opt:hover { border-color:rgba(141,162,216,.55); background:rgba(17,23,58,.75); transform:translateY(-3px); }
+  .opt:focus-visible { outline:2px solid #8DA2D8; outline-offset:3px; }
+  .footer-glass { background:linear-gradient(180deg, rgba(17,23,58,.42) 0%, rgba(12,17,48,.20) 100%);
+    backdrop-filter:blur(18px) saturate(1.15); -webkit-backdrop-filter:blur(18px) saturate(1.15);
+    border-top:1px solid rgba(141,162,216,.20); box-shadow:inset 0 1px 0 rgba(242,244,254,.09); }
+
+  /* ---------- Unterlagen ---------- */
+  .doc-tab[aria-selected="true"] { border-color:#E5323C; background:rgba(229,50,60,.1);
+    box-shadow:0 0 0 1px #E5323C inset, 0 12px 34px -14px rgba(229,50,60,.5); color:#F2F4FE; }
+  details.docgrp, .docsolo { border-top:1px solid rgba(141,162,216,.12); }
+  #doc-list > :first-child { border-top:0; }
+  .docsolo { padding:.95rem 0; }
+  .docsolo .doc-item { padding:0; }
+  .doc-item.done .doc-t { color:#6E7BA8; }
+  details.docgrp > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:1rem; padding:1.1rem 0; }
+  details.docgrp > summary::-webkit-details-marker { display:none; }
+  details.docgrp > summary:focus-visible { outline:2px solid #8DA2D8; outline-offset:3px; border-radius:6px; }
+  details.docgrp .doc-h { transition:color .2s ease; }
+  details.docgrp > summary:hover .doc-h { color:#fff; }
+  details.docgrp .doc-chev { transition:transform .3s cubic-bezier(.22,1,.36,1); flex:none; }
+  details.docgrp[open] .doc-chev { transform:rotate(180deg); }
+  #doc-list ul { list-style:none; margin:0; padding:0; }
+  #doc-list li { margin:0; }
+  .doc-item { display:flex; gap:.85rem; align-items:flex-start; width:100%; text-align:left;
+    padding:.5rem 0; cursor:pointer; }
+  .doc-box { flex:none; width:20px; height:20px; margin-top:1px; border-radius:5px;
+    border:1.5px solid rgba(141,162,216,.4); display:grid; place-items:center;
+    transition:border-color .25s ease, background-color .25s ease; }
+  .doc-item:hover .doc-box { border-color:#8DA2D8; }
+  .doc-item:focus-visible { outline:2px solid #8DA2D8; outline-offset:3px; border-radius:6px; }
+  .doc-tick { width:13px; height:13px; }
+  .doc-tick path { fill:none; stroke:#fff; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray:22; stroke-dashoffset:22; transition:stroke-dashoffset .34s cubic-bezier(.6,.05,.3,1); }
+  .doc-item.done .doc-box { border-color:#E5323C; background:#E5323C; }
+  .doc-item.done .doc-tick path { stroke-dashoffset:0; }
+  .doc-item.done .doc-t { color:#6E7BA8; }
+  .doc-t { transition:color .25s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    .btn:hover, .opt:hover { transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="border-b border-peri/15">
+  <div class="max-w-5xl mx-auto px-5 md:px-8 py-5 flex items-center justify-between gap-6">
+    <a href="index.html" aria-label="Finanztime Startseite"><img src="assets/logo-white.png" alt="Finanztime Logo" class="h-10 w-auto"></a>
+    <a href="index.html" class="text-sm link-quiet">&larr; Zurück zur Startseite</a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-5 md:px-8 py-16 md:py-24">
+<section id="unterlagen">
+  <div>
+    <p class="font-mono text-[13px] tracking-[.22em] uppercase text-peri mb-4" data-i18n="doc_eyebrow">Ihre Unterlagen</p>
+    <h1 class="display text-4xl md:text-5xl font-medium max-w-2xl">Was die Bank sehen will, bevor sie zusagt.</h1>
+    <p class="text-mute max-w-2xl mt-5" data-i18n="doc_sub">Vollständige Unterlagen sind der Unterschied zwischen zwei Wochen und zwei Monaten. Haken Sie hier ab, was Sie schon haben, und nehmen Sie die Liste als PDF mit.</p>
+
+    <div class="flex flex-wrap gap-3 mt-12" role="tablist" aria-label="Unterlagenlisten">
+      <button class="doc-tab opt rounded-full px-6 py-3 text-sm font-medium" data-doc="angestellte" role="tab" aria-selected="true" data-i18n="doc_tab1">Angestellte</button>
+      <button class="doc-tab opt rounded-full px-6 py-3 text-sm font-medium" data-doc="selbstaendige" role="tab" aria-selected="false" data-i18n="doc_tab2">Selbständige</button>
+      <button class="doc-tab opt rounded-full px-6 py-3 text-sm font-medium" data-doc="objekt" role="tab" aria-selected="false" data-i18n="doc_tab3">Kaufobjekt</button>
+    </div>
+
+    <div class="glass rounded-3xl mt-8 overflow-hidden">
+      <div class="px-7 md:px-10 pt-8 pb-6 flex items-center gap-5">
+        <div class="h-1 flex-1 rounded-full bg-peri/20 overflow-hidden"><div id="doc-bar" class="h-full bg-rot rounded-full transition-[width] duration-500" style="width:0%"></div></div>
+        <p class="font-mono text-[12px] text-halb whitespace-nowrap"><span id="doc-done">0</span>&nbsp;/&nbsp;<span id="doc-total">20</span></p>
+      </div>
+
+      <div id="doc-list" class="px-7 md:px-10 pb-2"></div>
+
+      <div class="px-7 md:px-10 py-8 border-t border-peri/12 flex flex-wrap items-center gap-4">
+        <a id="doc-pdf" href="assets/downloads/finanztime-unterlagen-angestellte.pdf" download class="btn btn-rot px-6 py-3 text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+          <span data-i18n="doc_pdf">Liste als PDF</span>
+        </a>
+        <a href="index.html#kontakt" class="btn btn-ghost px-6 py-3 text-sm" data-i18n="doc_cta">Unterlagen gemeinsam durchgehen</a>
+        <p class="text-[12px] text-halb basis-full lg:basis-auto lg:ml-auto lg:max-w-xs" data-i18n="doc_note">Nicht jede Zeile trifft auf jeden zu. Im Erstgespräch sagen wir Ihnen genau, was in Ihrem Fall gebraucht wird.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer-glass mt-8">
+  <div class="max-w-5xl mx-auto px-5 md:px-8 py-8 flex flex-wrap items-center justify-between gap-4 text-[13px] text-mute">
+    <p>Fragen zu einer Position? <a href="index.html#kontakt" class="link-quiet underline underline-offset-4 decoration-peri/40">Rufen Sie uns an</a> oder schreiben Sie an <a href="mailto:info@finanztime.com" class="link-quiet underline underline-offset-4 decoration-peri/40">info@finanztime.com</a>.</p>
+    <p class="text-halb">&copy; <span id="y">2026</span> Finanztime</p>
+  </div>
+</footer>
+
+<script>
+const LANG = 'de';
+document.getElementById('y').textContent = new Date().getFullYear();
+
+const DOCS = {"de":{"angestellte":{"title":"Für Angestellte","groups":[{"h":"Einkommensnachweise","items":[{"t":"Gehaltsabrechnungen der letzten drei Monate"},{"t":"Aktueller Einkommensteuerbescheid (letzter gültiger)"},{"t":"Aktuelle Einkommensteuererklärung"},{"t":"Lohnsteuerbescheinigung des Vorjahres","add":true},{"t":"Arbeitsvertrag, wenn Sie weniger als zwölf Monate im Unternehmen sind","add":true}]},{"h":"Nachweise über vorhandene Eigenmittel","items":[{"t":"Eigenkapital-Kontoauszug"},{"t":"Lebensversicherung"},{"t":"Risikolebensversicherung"},{"t":"Bausparvertrag oder Depotauszug","add":true},{"t":"Schenkungsnachweis, falls das Eigenkapital aus der Familie kommt","add":true}]},{"h":"Kontoauszüge","add":true,"items":[{"t":"Auszüge der letzten drei Monate mit Gehaltseingang und laufenden Belastungen","add":true}]},{"h":"Identifikationsdokumente","items":[{"t":"Personalausweis oder Reisepass"},{"t":"Aufenthaltstitel bei Staatsangehörigkeit außerhalb der EU","add":true}]},{"h":"Renteninformationen","items":[{"t":"Rentenbescheid"}]},{"h":"Kreditverträge und Finanzierungen","items":[{"t":"Darlehensverträge"},{"t":"Autokredit"},{"t":"0 %-Finanzierung"},{"t":"Leasingverträge","add":true}]},{"h":"Weitere Einkünfte und Verpflichtungen","add":true,"items":[{"t":"Mietverträge und Anlage V bei vermieteten Objekten","add":true},{"t":"Unterhaltsverpflichtungen","add":true}]}]},"selbstaendige":{"title":"Für Selbständige","groups":[{"h":"Finanzunterlagen","items":[{"t":"Aktuelle betriebswirtschaftliche Auswertung (BWA) mit Summen und Salden"},{"t":"Jahresabschluss oder BWA der letzten drei Geschäftsjahre"},{"t":"Gehaltsabrechnungen des Ehepartners der letzten drei Monate"},{"t":"Einnahmen-Überschuss-Rechnung (EÜR), falls Sie freiberuflich tätig sind","add":true},{"t":"Umsatzsteuervoranmeldungen des laufenden Jahres","add":true}]},{"h":"Einkommensteuerbescheid","items":[{"t":"Aktueller Einkommensteuerbescheid (letzter gültiger)"},{"t":"Aktuelle Einkommensteuererklärung"}]},{"h":"Nachweise zum Unternehmen","add":true,"items":[{"t":"Gewerbeanmeldung oder Handelsregisterauszug","add":true},{"t":"Gesellschaftsvertrag und Anteilsverhältnisse bei GmbH oder GbR","add":true}]},{"h":"Nachweise über vorhandene Eigenmittel","items":[{"t":"Eigenkapital-Kontoauszug"},{"t":"Sparbuch"},{"t":"Sparguthaben oder Bausparguthaben"}]},{"h":"Kontoauszüge","add":true,"items":[{"t":"Auszüge der letzten drei Monate, Geschäfts- und Privatkonto","add":true}]},{"h":"Versicherungsverträge","items":[{"t":"Lebensversicherung"},{"t":"Risikolebensversicherung oder ähnliche Policen"},{"t":"Krankenversicherung"}]},{"h":"Bestehende Kredite und Finanzierungen","add":true,"items":[{"t":"Private und betriebliche Darlehensverträge","add":true},{"t":"Leasing- und Ratenverträge","add":true}]},{"h":"Identifikationsdokumente","items":[{"t":"Personalausweis oder Reisepass"}]},{"h":"Renteninformationen","items":[{"t":"Rentenbescheid"}]}]},"objekt":{"title":"Für das Kaufobjekt","groups":[{"h":"Lageplan und Flurkarte","items":[{"t":"Übersichtliche Darstellung der Immobilienlage"}]},{"h":"Baubeschreibung und Exposé","items":[{"t":"Detaillierte Informationen zu Bauweise und Ausstattung der Immobilie"}]},{"h":"Grundbuchauszug","items":[{"t":"Aktueller Auszug, nicht älter als drei Monate"}]},{"h":"Wohnflächenberechnung","items":[{"t":"Unterschrieben vom Architekten mit Stempel"}]},{"h":"Bemaßte Grundrisse","items":[{"t":"Unterschrieben vom Architekten mit Stempel"}]},{"h":"Teilungserklärung","items":[{"t":"Bei Eigentumswohnungen: Dokument zur Aufteilung des Grundstücks oder Gebäudes"}]},{"h":"Unterlagen der Eigentümergemeinschaft","add":true,"items":[{"t":"Protokolle der letzten drei Eigentümerversammlungen","add":true},{"t":"Aktueller Wirtschaftsplan und Hausgeldabrechnung","add":true},{"t":"Höhe der Instandhaltungsrücklage","add":true}]},{"h":"Mietverträge und Mieteingang","items":[{"t":"Mietverträge, falls vorhanden"},{"t":"Nachweis des Mieteingangs, zum Beispiel Kontoauszug"}]},{"h":"Modernisierungs- und Renovierungsmaßnahmen","items":[{"t":"Aufstellung der geplanten oder durchgeführten Maßnahmen"}]},{"h":"Objektbilder","items":[{"t":"Fotos der Immobilie"}]},{"h":"Energieausweis","items":[{"t":"Nachweis über den Energiebedarf der Immobilie"}]},{"h":"Kaufvertragsentwurf","add":true,"items":[{"t":"Entwurf des Notars, sobald er vorliegt","add":true}]},{"h":"Bei Neubau","add":true,"items":[{"t":"Bauträgervertrag","add":true},{"t":"Baugenehmigung","add":true},{"t":"Baukostenaufstellung","add":true}]},{"h":"Versicherung und Vermittlung","add":true,"items":[{"t":"Nachweis der Gebäudeversicherung","add":true},{"t":"Maklervertrag oder Provisionsvereinbarung, falls vorhanden","add":true}]}]}},"en":{"angestellte":{"title":"For employees","groups":[{"h":"Proof of income","items":[{"t":"Payslips for the last three months"},{"t":"Current income tax assessment, Einkommensteuerbescheid"},{"t":"Current income tax return, Einkommensteuererklärung"},{"t":"Annual wage tax statement for the previous year, Lohnsteuerbescheinigung","add":true},{"t":"Employment contract if you have been with the company for less than twelve months","add":true}]},{"h":"Proof of available equity","items":[{"t":"Bank statement showing your equity"},{"t":"Life insurance"},{"t":"Term life insurance"},{"t":"Building society contract or securities account statement","add":true},{"t":"Proof of gift if the equity comes from your family","add":true}]},{"h":"Bank statements","add":true,"items":[{"t":"Statements for the last three months showing salary and regular outgoings","add":true}]},{"h":"Identification documents","items":[{"t":"Identity card or passport"},{"t":"Residence permit for non-EU nationals","add":true}]},{"h":"Pension information","items":[{"t":"Pension statement, Rentenbescheid"}]},{"h":"Loan agreements and financing","items":[{"t":"Loan agreements"},{"t":"Car loan"},{"t":"0 % financing"},{"t":"Leasing agreements","add":true}]},{"h":"Other income and obligations","add":true,"items":[{"t":"Tenancy agreements and Anlage V for properties you let","add":true},{"t":"Maintenance obligations","add":true}]}]},"selbstaendige":{"title":"For self-employed applicants","groups":[{"h":"Financial records","items":[{"t":"Current business analysis (BWA) with totals and balances"},{"t":"Annual accounts or BWA for the last three financial years"},{"t":"Spouse's payslips for the last three months"},{"t":"Income surplus statement (EÜR) if you work as a freelancer","add":true},{"t":"Advance VAT returns for the current year","add":true}]},{"h":"Income tax assessment","items":[{"t":"Current income tax assessment, Einkommensteuerbescheid"},{"t":"Current income tax return, Einkommensteuererklärung"}]},{"h":"Company records","add":true,"items":[{"t":"Trade registration or commercial register extract","add":true},{"t":"Articles of association and shareholdings for a GmbH or GbR","add":true}]},{"h":"Proof of available equity","items":[{"t":"Bank statement showing your equity"},{"t":"Savings book"},{"t":"Savings or building society credit"}]},{"h":"Bank statements","add":true,"items":[{"t":"Statements for the last three months, business and private account","add":true}]},{"h":"Insurance policies","items":[{"t":"Life insurance"},{"t":"Term life insurance or comparable policies"},{"t":"Health insurance"}]},{"h":"Existing loans and financing","add":true,"items":[{"t":"Private and business loan agreements","add":true},{"t":"Leasing and instalment agreements","add":true}]},{"h":"Identification documents","items":[{"t":"Identity card or passport"}]},{"h":"Pension information","items":[{"t":"Pension statement, Rentenbescheid"}]}]},"objekt":{"title":"For the property","groups":[{"h":"Site plan and cadastral map","items":[{"t":"Clear overview of where the property is located"}]},{"h":"Building description and listing","items":[{"t":"Detailed information on construction and fittings"}]},{"h":"Land register extract, Grundbuchauszug","items":[{"t":"Current extract, no older than three months"}]},{"h":"Living space calculation","items":[{"t":"Signed and stamped by the architect"}]},{"h":"Dimensioned floor plans","items":[{"t":"Signed and stamped by the architect"}]},{"h":"Declaration of division, Teilungserklärung","items":[{"t":"For apartments: document setting out how the plot or building is divided"}]},{"h":"Owners' association documents","add":true,"items":[{"t":"Minutes of the last three owners' meetings","add":true},{"t":"Current budget plan and service charge statement","add":true},{"t":"Level of the maintenance reserve","add":true}]},{"h":"Tenancy agreements and rental income","items":[{"t":"Tenancy agreements, if any"},{"t":"Proof of rental income, for example a bank statement"}]},{"h":"Modernisation and renovation work","items":[{"t":"List of planned or completed work"}]},{"h":"Property photos","items":[{"t":"Photos of the property"}]},{"h":"Energy performance certificate","items":[{"t":"Proof of the property's energy demand"}]},{"h":"Draft purchase contract","add":true,"items":[{"t":"The notary's draft, as soon as it is available","add":true}]},{"h":"For new builds","add":true,"items":[{"t":"Developer contract","add":true},{"t":"Building permit","add":true},{"t":"Breakdown of construction costs","add":true}]},{"h":"Insurance and brokerage","add":true,"items":[{"t":"Proof of building insurance","add":true},{"t":"Broker contract or commission agreement, if any","add":true}]}]}},"tr":{"angestellte":{"title":"Çalışanlar için","groups":[{"h":"Gelir belgeleri","items":[{"t":"Son üç aya ait maaş bordroları"},{"t":"Güncel gelir vergisi tarhiyatı, Einkommensteuerbescheid"},{"t":"Güncel gelir vergisi beyannamesi, Einkommensteuererklärung"},{"t":"Bir önceki yıla ait yıllık vergi belgesi, Lohnsteuerbescheinigung","add":true},{"t":"Şirkette on iki aydan kısa süredir çalışıyorsanız iş sözleşmesi","add":true}]},{"h":"Mevcut öz kaynak belgeleri","items":[{"t":"Öz kaynağı gösteren hesap dökümü"},{"t":"Hayat sigortası"},{"t":"Riskli hayat sigortası"},{"t":"Konut tasarruf sözleşmesi veya yatırım hesabı dökümü","add":true},{"t":"Öz kaynak aileden geliyorsa bağış belgesi","add":true}]},{"h":"Hesap dökümleri","add":true,"items":[{"t":"Maaş girişini ve düzenli ödemeleri gösteren son üç aylık dökümler","add":true}]},{"h":"Kimlik belgeleri","items":[{"t":"Kimlik kartı veya pasaport"},{"t":"AB dışı vatandaşlar için oturma izni","add":true}]},{"h":"Emeklilik bilgileri","items":[{"t":"Emeklilik bildirimi, Rentenbescheid"}]},{"h":"Kredi sözleşmeleri ve finansmanlar","items":[{"t":"Kredi sözleşmeleri"},{"t":"Taşıt kredisi"},{"t":"0 % finansman"},{"t":"Leasing sözleşmeleri","add":true}]},{"h":"Diğer gelirler ve yükümlülükler","add":true,"items":[{"t":"Kiraya verilen taşınmazlar için kira sözleşmeleri ve Anlage V","add":true},{"t":"Nafaka yükümlülükleri","add":true}]}]},"selbstaendige":{"title":"Serbest çalışanlar için","groups":[{"h":"Mali belgeler","items":[{"t":"Toplam ve bakiyeleri içeren güncel işletme değerlendirmesi (BWA)"},{"t":"Son üç mali yıla ait yıllık bilanço veya BWA"},{"t":"Eşin son üç aya ait maaş bordroları"},{"t":"Serbest meslek sahibiyseniz gelir-gider hesabı (EÜR)","add":true},{"t":"İçinde bulunulan yıla ait KDV ön beyannameleri","add":true}]},{"h":"Gelir vergisi tarhiyatı","items":[{"t":"Güncel gelir vergisi tarhiyatı, Einkommensteuerbescheid"},{"t":"Güncel gelir vergisi beyannamesi, Einkommensteuererklärung"}]},{"h":"Şirkete ilişkin belgeler","add":true,"items":[{"t":"Ticaret sicil kaydı veya işletme kaydı","add":true},{"t":"GmbH veya GbR için şirket sözleşmesi ve pay oranları","add":true}]},{"h":"Mevcut öz kaynak belgeleri","items":[{"t":"Öz kaynağı gösteren hesap dökümü"},{"t":"Tasarruf cüzdanı"},{"t":"Tasarruf veya konut tasarruf birikimi"}]},{"h":"Hesap dökümleri","add":true,"items":[{"t":"Son üç aya ait dökümler, ticari ve özel hesap","add":true}]},{"h":"Sigorta sözleşmeleri","items":[{"t":"Hayat sigortası"},{"t":"Riskli hayat sigortası veya benzer poliçeler"},{"t":"Sağlık sigortası"}]},{"h":"Mevcut krediler ve finansmanlar","add":true,"items":[{"t":"Özel ve ticari kredi sözleşmeleri","add":true},{"t":"Leasing ve taksit sözleşmeleri","add":true}]},{"h":"Kimlik belgeleri","items":[{"t":"Kimlik kartı veya pasaport"}]},{"h":"Emeklilik bilgileri","items":[{"t":"Emeklilik bildirimi, Rentenbescheid"}]}]},"objekt":{"title":"Satın alınacak taşınmaz için","groups":[{"h":"Konum planı ve kadastro haritası","items":[{"t":"Taşınmazın konumunu gösteren genel görünüm"}]},{"h":"Yapı tanımı ve ilan dosyası","items":[{"t":"Yapı tarzı ve donanıma ilişkin ayrıntılı bilgiler"}]},{"h":"Tapu kaydı, Grundbuchauszug","items":[{"t":"Üç aydan eski olmayan güncel kayıt"}]},{"h":"Yaşam alanı hesabı","items":[{"t":"Mimar tarafından imzalı ve kaşeli"}]},{"h":"Ölçülendirilmiş kat planları","items":[{"t":"Mimar tarafından imzalı ve kaşeli"}]},{"h":"Kat mülkiyeti beyanı, Teilungserklärung","items":[{"t":"Kat mülkiyetli konutlarda: arsanın veya binanın bölünmesine ilişkin belge"}]},{"h":"Kat malikleri belgeleri","add":true,"items":[{"t":"Son üç kat malikleri toplantısının tutanakları","add":true},{"t":"Güncel işletme planı ve aidat hesabı","add":true},{"t":"Bakım onarım rezervinin tutarı","add":true}]},{"h":"Kira sözleşmeleri ve kira geliri","items":[{"t":"Varsa kira sözleşmeleri"},{"t":"Kira gelirinin belgesi, örneğin hesap dökümü"}]},{"h":"Modernizasyon ve tadilat çalışmaları","items":[{"t":"Planlanan veya yapılmış çalışmaların listesi"}]},{"h":"Taşınmaz fotoğrafları","items":[{"t":"Taşınmazın fotoğrafları"}]},{"h":"Enerji belgesi","items":[{"t":"Taşınmazın enerji ihtiyacını gösteren belge"}]},{"h":"Satış sözleşmesi taslağı","add":true,"items":[{"t":"Hazır olduğunda noterin taslağı","add":true}]},{"h":"Yeni yapılarda","add":true,"items":[{"t":"Müteahhit sözleşmesi","add":true},{"t":"Yapı ruhsatı","add":true},{"t":"Yapı maliyet listesi","add":true}]},{"h":"Sigorta ve aracılık","add":true,"items":[{"t":"Bina sigortası belgesi","add":true},{"t":"Varsa emlakçı sözleşmesi veya komisyon anlaşması","add":true}]}]}}};
+const DOC_PDF = { angestellte:'angestellte', selbstaendige:'selbstaendige', objekt:'kaufobjekt' };
+let docKey = 'angestellte';
+
+const docChev = '<svg class="doc-chev w-4 h-4 text-peri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const docTick = '<span class="doc-box"><svg class="doc-tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.4l4 4L16 5.6"/></svg></span>';
+
+function renderDocs() {
+  const set = (DOCS[LANG] || DOCS.de)[docKey];
+  const list = document.getElementById('doc-list');
+  if (!set || !list) return;
+  list.innerHTML = set.groups.map((g, gi) => {
+    // a group with a single entry reads better as one row than as an accordion
+    if (g.items.length === 1) {
+      return '<div class="docsolo"><button type="button" class="doc-item" aria-pressed="false">' + docTick +
+        '<span><span class="doc-t font-semibold text-paper/90 block">' + g.h + '</span>' +
+        '<span class="doc-t text-[14px] leading-[1.55] text-mute block mt-0.5">' + g.items[0].t + '</span></span>' +
+        '</button></div>';
+    }
+    const items = g.items.map(it =>
+      '<li><button type="button" class="doc-item" aria-pressed="false">' +
+      docTick + '<span class="doc-t text-[15px] leading-[1.6] text-mute">' + it.t + '</span></button></li>').join('');
+    return '<details class="docgrp"' + (gi === 0 ? ' open' : '') + '>' +
+      '<summary><span class="doc-h font-semibold text-paper/90 flex-1">' + g.h + '</span>' +
+      '<span class="doc-mini font-mono text-[12px] text-halb">' + g.items.length + '</span>' + docChev + '</summary>' +
+      '<ul class="pb-4 pl-0">' + items + '</ul></details>';
+  }).join('');
+  document.getElementById('doc-total').textContent = set.groups.reduce((n, g) => n + g.items.length, 0);
+  document.getElementById('doc-pdf').href = 'assets/downloads/finanztime-unterlagen-' + DOC_PDF[docKey] + '.pdf';
+  updateDocProgress();
+}
+
+function updateDocProgress() {
+  const all = document.querySelectorAll('#doc-list .doc-item');
+  const done = document.querySelectorAll('#doc-list .doc-item.done').length;
+  document.getElementById('doc-done').textContent = done;
+  document.getElementById('doc-bar').style.width = (all.length ? (done / all.length) * 100 : 0) + '%';
+}
+
+document.getElementById('doc-list').addEventListener('click', e => {
+  const btn = e.target.closest('.doc-item');
+  if (!btn) return;
+  const on = btn.classList.toggle('done');
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  updateDocProgress();
+});
+
+document.querySelectorAll('.doc-tab').forEach(t => t.addEventListener('click', () => {
+  docKey = t.dataset.doc;
+  document.querySelectorAll('.doc-tab').forEach(b => b.setAttribute('aria-selected', String(b === t)));
+  renderDocs();
+}));
+renderDocs();
+</script>
+</body>
+</html>

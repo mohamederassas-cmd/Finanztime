@@ -1,0 +1,414 @@
+{
+  "_comment": "Quelle fuer die Unterlagen-Sektion in index.html und fuer die PDFs (make-pdfs.mjs). Basis: die drei .pages-Checklisten von Finanztime, ergaenzt. Ergaenzte Punkte sind mit \"add\": true markiert.",
+  "de": {
+    "angestellte": {
+      "title": "Für Angestellte",
+      "groups": [
+        { "h": "Einkommensnachweise", "items": [
+          { "t": "Gehaltsabrechnungen der letzten drei Monate" },
+          { "t": "Aktueller Einkommensteuerbescheid (letzter gültiger)" },
+          { "t": "Aktuelle Einkommensteuererklärung" },
+          { "t": "Lohnsteuerbescheinigung des Vorjahres", "add": true },
+          { "t": "Arbeitsvertrag, wenn Sie weniger als zwölf Monate im Unternehmen sind", "add": true }
+        ]},
+        { "h": "Nachweise über vorhandene Eigenmittel", "items": [
+          { "t": "Eigenkapital-Kontoauszug" },
+          { "t": "Lebensversicherung" },
+          { "t": "Risikolebensversicherung" },
+          { "t": "Bausparvertrag oder Depotauszug", "add": true },
+          { "t": "Schenkungsnachweis, falls das Eigenkapital aus der Familie kommt", "add": true }
+        ]},
+        { "h": "Kontoauszüge", "add": true, "items": [
+          { "t": "Auszüge der letzten drei Monate mit Gehaltseingang und laufenden Belastungen", "add": true }
+        ]},
+        { "h": "Identifikationsdokumente", "items": [
+          { "t": "Personalausweis oder Reisepass" },
+          { "t": "Aufenthaltstitel bei Staatsangehörigkeit außerhalb der EU", "add": true }
+        ]},
+        { "h": "Renteninformationen", "items": [
+          { "t": "Rentenbescheid" }
+        ]},
+        { "h": "Kreditverträge und Finanzierungen", "items": [
+          { "t": "Darlehensverträge" },
+          { "t": "Autokredit" },
+          { "t": "0 %-Finanzierung" },
+          { "t": "Leasingverträge", "add": true }
+        ]},
+        { "h": "Weitere Einkünfte und Verpflichtungen", "add": true, "items": [
+          { "t": "Mietverträge und Anlage V bei vermieteten Objekten", "add": true },
+          { "t": "Unterhaltsverpflichtungen", "add": true }
+        ]}
+      ]
+    },
+    "selbstaendige": {
+      "title": "Für Selbständige",
+      "groups": [
+        { "h": "Finanzunterlagen", "items": [
+          { "t": "Aktuelle betriebswirtschaftliche Auswertung (BWA) mit Summen und Salden" },
+          { "t": "Jahresabschluss oder BWA der letzten drei Geschäftsjahre" },
+          { "t": "Gehaltsabrechnungen des Ehepartners der letzten drei Monate" },
+          { "t": "Einnahmen-Überschuss-Rechnung (EÜR), falls Sie freiberuflich tätig sind", "add": true },
+          { "t": "Umsatzsteuervoranmeldungen des laufenden Jahres", "add": true }
+        ]},
+        { "h": "Einkommensteuerbescheid", "items": [
+          { "t": "Aktueller Einkommensteuerbescheid (letzter gültiger)" },
+          { "t": "Aktuelle Einkommensteuererklärung" }
+        ]},
+        { "h": "Nachweise zum Unternehmen", "add": true, "items": [
+          { "t": "Gewerbeanmeldung oder Handelsregisterauszug", "add": true },
+          { "t": "Gesellschaftsvertrag und Anteilsverhältnisse bei GmbH oder GbR", "add": true }
+        ]},
+        { "h": "Nachweise über vorhandene Eigenmittel", "items": [
+          { "t": "Eigenkapital-Kontoauszug" },
+          { "t": "Sparbuch" },
+          { "t": "Sparguthaben oder Bausparguthaben" }
+        ]},
+        { "h": "Kontoauszüge", "add": true, "items": [
+          { "t": "Auszüge der letzten drei Monate, Geschäfts- und Privatkonto", "add": true }
+        ]},
+        { "h": "Versicherungsverträge", "items": [
+          { "t": "Lebensversicherung" },
+          { "t": "Risikolebensversicherung oder ähnliche Policen" },
+          { "t": "Krankenversicherung" }
+        ]},
+        { "h": "Bestehende Kredite und Finanzierungen", "add": true, "items": [
+          { "t": "Private und betriebliche Darlehensverträge", "add": true },
+          { "t": "Leasing- und Ratenverträge", "add": true }
+        ]},
+        { "h": "Identifikationsdokumente", "items": [
+          { "t": "Personalausweis oder Reisepass" }
+        ]},
+        { "h": "Renteninformationen", "items": [
+          { "t": "Rentenbescheid" }
+        ]}
+      ]
+    },
+    "objekt": {
+      "title": "Für das Kaufobjekt",
+      "groups": [
+        { "h": "Lageplan und Flurkarte", "items": [
+          { "t": "Übersichtliche Darstellung der Immobilienlage" }
+        ]},
+        { "h": "Baubeschreibung und Exposé", "items": [
+          { "t": "Detaillierte Informationen zu Bauweise und Ausstattung der Immobilie" }
+        ]},
+        { "h": "Grundbuchauszug", "items": [
+          { "t": "Aktueller Auszug, nicht älter als drei Monate" }
+        ]},
+        { "h": "Wohnflächenberechnung", "items": [
+          { "t": "Unterschrieben vom Architekten mit Stempel" }
+        ]},
+        { "h": "Bemaßte Grundrisse", "items": [
+          { "t": "Unterschrieben vom Architekten mit Stempel" }
+        ]},
+        { "h": "Teilungserklärung", "items": [
+          { "t": "Bei Eigentumswohnungen: Dokument zur Aufteilung des Grundstücks oder Gebäudes" }
+        ]},
+        { "h": "Unterlagen der Eigentümergemeinschaft", "add": true, "items": [
+          { "t": "Protokolle der letzten drei Eigentümerversammlungen", "add": true },
+          { "t": "Aktueller Wirtschaftsplan und Hausgeldabrechnung", "add": true },
+          { "t": "Höhe der Instandhaltungsrücklage", "add": true }
+        ]},
+        { "h": "Mietverträge und Mieteingang", "items": [
+          { "t": "Mietverträge, falls vorhanden" },
+          { "t": "Nachweis des Mieteingangs, zum Beispiel Kontoauszug" }
+        ]},
+        { "h": "Modernisierungs- und Renovierungsmaßnahmen", "items": [
+          { "t": "Aufstellung der geplanten oder durchgeführten Maßnahmen" }
+        ]},
+        { "h": "Objektbilder", "items": [
+          { "t": "Fotos der Immobilie" }
+        ]},
+        { "h": "Energieausweis", "items": [
+          { "t": "Nachweis über den Energiebedarf der Immobilie" }
+        ]},
+        { "h": "Kaufvertragsentwurf", "add": true, "items": [
+          { "t": "Entwurf des Notars, sobald er vorliegt", "add": true }
+        ]},
+        { "h": "Bei Neubau", "add": true, "items": [
+          { "t": "Bauträgervertrag", "add": true },
+          { "t": "Baugenehmigung", "add": true },
+          { "t": "Baukostenaufstellung", "add": true }
+        ]},
+        { "h": "Versicherung und Vermittlung", "add": true, "items": [
+          { "t": "Nachweis der Gebäudeversicherung", "add": true },
+          { "t": "Maklervertrag oder Provisionsvereinbarung, falls vorhanden", "add": true }
+        ]}
+      ]
+    }
+  },
+  "en": {
+    "angestellte": {
+      "title": "For employees",
+      "groups": [
+        { "h": "Proof of income", "items": [
+          { "t": "Payslips for the last three months" },
+          { "t": "Current income tax assessment, Einkommensteuerbescheid" },
+          { "t": "Current income tax return, Einkommensteuererklärung" },
+          { "t": "Annual wage tax statement for the previous year, Lohnsteuerbescheinigung", "add": true },
+          { "t": "Employment contract if you have been with the company for less than twelve months", "add": true }
+        ]},
+        { "h": "Proof of available equity", "items": [
+          { "t": "Bank statement showing your equity" },
+          { "t": "Life insurance" },
+          { "t": "Term life insurance" },
+          { "t": "Building society contract or securities account statement", "add": true },
+          { "t": "Proof of gift if the equity comes from your family", "add": true }
+        ]},
+        { "h": "Bank statements", "add": true, "items": [
+          { "t": "Statements for the last three months showing salary and regular outgoings", "add": true }
+        ]},
+        { "h": "Identification documents", "items": [
+          { "t": "Identity card or passport" },
+          { "t": "Residence permit for non-EU nationals", "add": true }
+        ]},
+        { "h": "Pension information", "items": [
+          { "t": "Pension statement, Rentenbescheid" }
+        ]},
+        { "h": "Loan agreements and financing", "items": [
+          { "t": "Loan agreements" },
+          { "t": "Car loan" },
+          { "t": "0 % financing" },
+          { "t": "Leasing agreements", "add": true }
+        ]},
+        { "h": "Other income and obligations", "add": true, "items": [
+          { "t": "Tenancy agreements and Anlage V for properties you let", "add": true },
+          { "t": "Maintenance obligations", "add": true }
+        ]}
+      ]
+    },
+    "selbstaendige": {
+      "title": "For self-employed applicants",
+      "groups": [
+        { "h": "Financial records", "items": [
+          { "t": "Current business analysis (BWA) with totals and balances" },
+          { "t": "Annual accounts or BWA for the last three financial years" },
+          { "t": "Spouse's payslips for the last three months" },
+          { "t": "Income surplus statement (EÜR) if you work as a freelancer", "add": true },
+          { "t": "Advance VAT returns for the current year", "add": true }
+        ]},
+        { "h": "Income tax assessment", "items": [
+          { "t": "Current income tax assessment, Einkommensteuerbescheid" },
+          { "t": "Current income tax return, Einkommensteuererklärung" }
+        ]},
+        { "h": "Company records", "add": true, "items": [
+          { "t": "Trade registration or commercial register extract", "add": true },
+          { "t": "Articles of association and shareholdings for a GmbH or GbR", "add": true }
+        ]},
+        { "h": "Proof of available equity", "items": [
+          { "t": "Bank statement showing your equity" },
+          { "t": "Savings book" },
+          { "t": "Savings or building society credit" }
+        ]},
+        { "h": "Bank statements", "add": true, "items": [
+          { "t": "Statements for the last three months, business and private account", "add": true }
+        ]},
+        { "h": "Insurance policies", "items": [
+          { "t": "Life insurance" },
+          { "t": "Term life insurance or comparable policies" },
+          { "t": "Health insurance" }
+        ]},
+        { "h": "Existing loans and financing", "add": true, "items": [
+          { "t": "Private and business loan agreements", "add": true },
+          { "t": "Leasing and instalment agreements", "add": true }
+        ]},
+        { "h": "Identification documents", "items": [
+          { "t": "Identity card or passport" }
+        ]},
+        { "h": "Pension information", "items": [
+          { "t": "Pension statement, Rentenbescheid" }
+        ]}
+      ]
+    },
+    "objekt": {
+      "title": "For the property",
+      "groups": [
+        { "h": "Site plan and cadastral map", "items": [
+          { "t": "Clear overview of where the property is located" }
+        ]},
+        { "h": "Building description and listing", "items": [
+          { "t": "Detailed information on construction and fittings" }
+        ]},
+        { "h": "Land register extract, Grundbuchauszug", "items": [
+          { "t": "Current extract, no older than three months" }
+        ]},
+        { "h": "Living space calculation", "items": [
+          { "t": "Signed and stamped by the architect" }
+        ]},
+        { "h": "Dimensioned floor plans", "items": [
+          { "t": "Signed and stamped by the architect" }
+        ]},
+        { "h": "Declaration of division, Teilungserklärung", "items": [
+          { "t": "For apartments: document setting out how the plot or building is divided" }
+        ]},
+        { "h": "Owners' association documents", "add": true, "items": [
+          { "t": "Minutes of the last three owners' meetings", "add": true },
+          { "t": "Current budget plan and service charge statement", "add": true },
+          { "t": "Level of the maintenance reserve", "add": true }
+        ]},
+        { "h": "Tenancy agreements and rental income", "items": [
+          { "t": "Tenancy agreements, if any" },
+          { "t": "Proof of rental income, for example a bank statement" }
+        ]},
+        { "h": "Modernisation and renovation work", "items": [
+          { "t": "List of planned or completed work" }
+        ]},
+        { "h": "Property photos", "items": [
+          { "t": "Photos of the property" }
+        ]},
+        { "h": "Energy performance certificate", "items": [
+          { "t": "Proof of the property's energy demand" }
+        ]},
+        { "h": "Draft purchase contract", "add": true, "items": [
+          { "t": "The notary's draft, as soon as it is available", "add": true }
+        ]},
+        { "h": "For new builds", "add": true, "items": [
+          { "t": "Developer contract", "add": true },
+          { "t": "Building permit", "add": true },
+          { "t": "Breakdown of construction costs", "add": true }
+        ]},
+        { "h": "Insurance and brokerage", "add": true, "items": [
+          { "t": "Proof of building insurance", "add": true },
+          { "t": "Broker contract or commission agreement, if any", "add": true }
+        ]}
+      ]
+    }
+  },
+  "tr": {
+    "angestellte": {
+      "title": "Çalışanlar için",
+      "groups": [
+        { "h": "Gelir belgeleri", "items": [
+          { "t": "Son üç aya ait maaş bordroları" },
+          { "t": "Güncel gelir vergisi tarhiyatı, Einkommensteuerbescheid" },
+          { "t": "Güncel gelir vergisi beyannamesi, Einkommensteuererklärung" },
+          { "t": "Bir önceki yıla ait yıllık vergi belgesi, Lohnsteuerbescheinigung", "add": true },
+          { "t": "Şirkette on iki aydan kısa süredir çalışıyorsanız iş sözleşmesi", "add": true }
+        ]},
+        { "h": "Mevcut öz kaynak belgeleri", "items": [
+          { "t": "Öz kaynağı gösteren hesap dökümü" },
+          { "t": "Hayat sigortası" },
+          { "t": "Riskli hayat sigortası" },
+          { "t": "Konut tasarruf sözleşmesi veya yatırım hesabı dökümü", "add": true },
+          { "t": "Öz kaynak aileden geliyorsa bağış belgesi", "add": true }
+        ]},
+        { "h": "Hesap dökümleri", "add": true, "items": [
+          { "t": "Maaş girişini ve düzenli ödemeleri gösteren son üç aylık dökümler", "add": true }
+        ]},
+        { "h": "Kimlik belgeleri", "items": [
+          { "t": "Kimlik kartı veya pasaport" },
+          { "t": "AB dışı vatandaşlar için oturma izni", "add": true }
+        ]},
+        { "h": "Emeklilik bilgileri", "items": [
+          { "t": "Emeklilik bildirimi, Rentenbescheid" }
+        ]},
+        { "h": "Kredi sözleşmeleri ve finansmanlar", "items": [
+          { "t": "Kredi sözleşmeleri" },
+          { "t": "Taşıt kredisi" },
+          { "t": "0 % finansman" },
+          { "t": "Leasing sözleşmeleri", "add": true }
+        ]},
+        { "h": "Diğer gelirler ve yükümlülükler", "add": true, "items": [
+          { "t": "Kiraya verilen taşınmazlar için kira sözleşmeleri ve Anlage V", "add": true },
+          { "t": "Nafaka yükümlülükleri", "add": true }
+        ]}
+      ]
+    },
+    "selbstaendige": {
+      "title": "Serbest çalışanlar için",
+      "groups": [
+        { "h": "Mali belgeler", "items": [
+          { "t": "Toplam ve bakiyeleri içeren güncel işletme değerlendirmesi (BWA)" },
+          { "t": "Son üç mali yıla ait yıllık bilanço veya BWA" },
+          { "t": "Eşin son üç aya ait maaş bordroları" },
+          { "t": "Serbest meslek sahibiyseniz gelir-gider hesabı (EÜR)", "add": true },
+          { "t": "İçinde bulunulan yıla ait KDV ön beyannameleri", "add": true }
+        ]},
+        { "h": "Gelir vergisi tarhiyatı", "items": [
+          { "t": "Güncel gelir vergisi tarhiyatı, Einkommensteuerbescheid" },
+          { "t": "Güncel gelir vergisi beyannamesi, Einkommensteuererklärung" }
+        ]},
+        { "h": "Şirkete ilişkin belgeler", "add": true, "items": [
+          { "t": "Ticaret sicil kaydı veya işletme kaydı", "add": true },
+          { "t": "GmbH veya GbR için şirket sözleşmesi ve pay oranları", "add": true }
+        ]},
+        { "h": "Mevcut öz kaynak belgeleri", "items": [
+          { "t": "Öz kaynağı gösteren hesap dökümü" },
+          { "t": "Tasarruf cüzdanı" },
+          { "t": "Tasarruf veya konut tasarruf birikimi" }
+        ]},
+        { "h": "Hesap dökümleri", "add": true, "items": [
+          { "t": "Son üç aya ait dökümler, ticari ve özel hesap", "add": true }
+        ]},
+        { "h": "Sigorta sözleşmeleri", "items": [
+          { "t": "Hayat sigortası" },
+          { "t": "Riskli hayat sigortası veya benzer poliçeler" },
+          { "t": "Sağlık sigortası" }
+        ]},
+        { "h": "Mevcut krediler ve finansmanlar", "add": true, "items": [
+          { "t": "Özel ve ticari kredi sözleşmeleri", "add": true },
+          { "t": "Leasing ve taksit sözleşmeleri", "add": true }
+        ]},
+        { "h": "Kimlik belgeleri", "items": [
+          { "t": "Kimlik kartı veya pasaport" }
+        ]},
+        { "h": "Emeklilik bilgileri", "items": [
+          { "t": "Emeklilik bildirimi, Rentenbescheid" }
+        ]}
+      ]
+    },
+    "objekt": {
+      "title": "Satın alınacak taşınmaz için",
+      "groups": [
+        { "h": "Konum planı ve kadastro haritası", "items": [
+          { "t": "Taşınmazın konumunu gösteren genel görünüm" }
+        ]},
+        { "h": "Yapı tanımı ve ilan dosyası", "items": [
+          { "t": "Yapı tarzı ve donanıma ilişkin ayrıntılı bilgiler" }
+        ]},
+        { "h": "Tapu kaydı, Grundbuchauszug", "items": [
+          { "t": "Üç aydan eski olmayan güncel kayıt" }
+        ]},
+        { "h": "Yaşam alanı hesabı", "items": [
+          { "t": "Mimar tarafından imzalı ve kaşeli" }
+        ]},
+        { "h": "Ölçülendirilmiş kat planları", "items": [
+          { "t": "Mimar tarafından imzalı ve kaşeli" }
+        ]},
+        { "h": "Kat mülkiyeti beyanı, Teilungserklärung", "items": [
+          { "t": "Kat mülkiyetli konutlarda: arsanın veya binanın bölünmesine ilişkin belge" }
+        ]},
+        { "h": "Kat malikleri belgeleri", "add": true, "items": [
+          { "t": "Son üç kat malikleri toplantısının tutanakları", "add": true },
+          { "t": "Güncel işletme planı ve aidat hesabı", "add": true },
+          { "t": "Bakım onarım rezervinin tutarı", "add": true }
+        ]},
+        { "h": "Kira sözleşmeleri ve kira geliri", "items": [
+          { "t": "Varsa kira sözleşmeleri" },
+          { "t": "Kira gelirinin belgesi, örneğin hesap dökümü" }
+        ]},
+        { "h": "Modernizasyon ve tadilat çalışmaları", "items": [
+          { "t": "Planlanan veya yapılmış çalışmaların listesi" }
+        ]},
+        { "h": "Taşınmaz fotoğrafları", "items": [
+          { "t": "Taşınmazın fotoğrafları" }
+        ]},
+        { "h": "Enerji belgesi", "items": [
+          { "t": "Taşınmazın enerji ihtiyacını gösteren belge" }
+        ]},
+        { "h": "Satış sözleşmesi taslağı", "add": true, "items": [
+          { "t": "Hazır olduğunda noterin taslağı", "add": true }
+        ]},
+        { "h": "Yeni yapılarda", "add": true, "items": [
+          { "t": "Müteahhit sözleşmesi", "add": true },
+          { "t": "Yapı ruhsatı", "add": true },
+          { "t": "Yapı maliyet listesi", "add": true }
+        ]},
+        { "h": "Sigorta ve aracılık", "add": true, "items": [
+          { "t": "Bina sigortası belgesi", "add": true },
+          { "t": "Varsa emlakçı sözleşmesi veya komisyon anlaşması", "add": true }
+        ]}
+      ]
+    }
+  }
+}

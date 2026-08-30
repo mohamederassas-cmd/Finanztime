@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+
+# Interne Arbeitsdateien (nicht für die öffentliche Website)
+Finanztime/
+temporary screenshots/
+CLAUDE.md
+CLAUDE-2.md
+.vercel/
