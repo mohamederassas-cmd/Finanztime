@@ -240,6 +240,17 @@ tailwind.config = {
   input.field::placeholder, textarea.field::placeholder { color:#5A6BA8; }
   select.field option { background:#0C1130; }
 
+  /* ---------- Formular: Fehlerzustand und Statusflaechen ---------- */
+  .field[aria-invalid="true"] { border-color:#E5323C; background:rgba(229,50,60,.07); }
+  input[type="checkbox"][aria-invalid="true"] { outline:2px solid #E5323C; outline-offset:2px; }
+  .fielderr { margin-top:.45rem; font-size:12.5px; line-height:1.5; color:#FF8F95; }
+  .fielderr[hidden] { display:none; }
+  .form-note { border-radius:16px; padding:1.1rem 1.25rem; font-size:14px; line-height:1.6; }
+  .form-note--err { border:1px solid rgba(229,50,60,.4); background:rgba(229,50,60,.08); color:#FFC9CC; }
+  .form-ok { border:1px solid rgba(141,162,216,.28); background:rgba(141,162,216,.07);
+    border-radius:20px; padding:2.25rem 1.75rem; text-align:center; }
+  .form-ok svg { margin:0 auto .9rem; }
+
   /* ---------- open-now badge ---------- */
   .open-badge { display:inline-flex; align-items:center; gap:.55rem; font-family:'Hanken Grotesk',sans-serif;
     font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; line-height:1;
@@ -840,7 +851,7 @@ tailwind.config = {
     <p class="rv font-mono text-[13px] tracking-[.22em] uppercase text-peri mb-4" data-i18n="team_eyebrow">Über uns</p>
     <h2 class="rv display text-4xl md:text-5xl font-medium max-w-3xl" data-i18n="team_h2">Zwei Generationen, ein Anspruch: Finanzierung, die hält, was sie verspricht.</h2>
 
-    <div class="grid sm:grid-cols-2 gap-6 mt-14">
+    <div class="grid sm:grid-cols-2 gap-6 mt-14 max-w-4xl">
       <figure class="rv glass card-lift rounded-3xl overflow-hidden">
         <div class="portrait portrait--aydogan">
           <img src="assets/team-aydogan.jpg" alt="Aydogan Öztürk, Gründer und Inhaber von Finanztime" loading="lazy">
@@ -976,20 +987,24 @@ tailwind.config = {
       <!-- form -->
       <div class="p-8 md:p-12">
         <!--
-          LAUNCH NOTE: FormSubmit is wired but NOT yet activated.
-          The first real submission triggers a one-time activation e-mail to info@finanztime.com.
-          Optionally add <input type="hidden" name="_next" value="https://DOMAIN/#danke"> once the domain is live.
+          Der Versand laeuft ueber die eigene Funktion /api/kontakt (api/kontakt.mjs).
+          Dort werden Pflichtfelder, Einwilligung, Honeypots, Zeitfalle, Rate-Limit und
+          Spam-Heuristik serverseitig geprueft, erst danach geht die Anfrage an FormSubmit.
+          LAUNCH NOTE: FormSubmit ist verdrahtet, aber NOCH NICHT aktiviert. Die erste echte
+          Uebermittlung loest eine einmalige Aktivierungsmail an info@finanztime.com aus.
         -->
-        <form action="https://formsubmit.co/info@finanztime.com" method="POST" id="contact-form" novalidate>
-          <input type="hidden" name="_subject" value="Neue Anfrage über finanztime.com">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
+        <form action="/api/kontakt" method="POST" id="contact-form" novalidate>
+          <!-- Honeypots: fuer Menschen unsichtbar und nicht fokussierbar, Bots fuellen sie aus -->
           <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="url" name="website" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <!-- Zeitfalle: Ladezeitpunkt, wird per JS gesetzt -->
+          <input type="hidden" name="ts" id="f-ts" value="">
 
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
               <label for="f-name" class="block text-sm font-semibold mb-2" data-i18n="f_name">Name</label>
               <input class="field" type="text" id="f-name" name="Name" required data-i18n-ph="f_name_ph" placeholder="Ihr vollständiger Name">
+              <p class="fielderr" id="err-f-name" hidden></p>
             </div>
             <div>
               <label for="f-tel" class="block text-sm font-semibold mb-2" data-i18n="f_tel">Telefon</label>
@@ -999,6 +1014,7 @@ tailwind.config = {
           <div class="mt-5">
             <label for="f-mail" class="block text-sm font-semibold mb-2" data-i18n="f_mail">E-Mail</label>
             <input class="field" type="email" id="f-mail" name="E-Mail" required placeholder="name@beispiel.de">
+            <p class="fielderr" id="err-f-mail" hidden></p>
           </div>
           <div class="mt-5">
             <label for="f-topic" class="block text-sm font-semibold mb-2" data-i18n="f_topic">Ihr Anliegen</label>
@@ -1008,18 +1024,28 @@ tailwind.config = {
               <option value="Umschuldung" data-i18n="f_t3">Umschuldung</option>
               <option value="Sonstiges" data-i18n="f_t4">Sonstiges</option>
             </select>
+            <p class="fielderr" id="err-f-topic" hidden></p>
           </div>
           <div class="mt-5">
             <label for="f-msg" class="block text-sm font-semibold mb-2" data-i18n="f_msg">Ihre Nachricht</label>
-            <textarea class="field" id="f-msg" name="Nachricht" rows="5" data-i18n-ph="f_msg_ph" placeholder="Erzählen Sie uns kurz von Ihrem Vorhaben …"></textarea>
+            <textarea class="field" id="f-msg" name="Nachricht" rows="5" maxlength="5000" data-i18n-ph="f_msg_ph" placeholder="Erzählen Sie uns kurz von Ihrem Vorhaben …"></textarea>
           </div>
           <label class="flex items-start gap-3 mt-6 text-sm text-mute cursor-pointer">
-            <input type="checkbox" required class="mt-1 w-4 h-4 accent-[#E5323C]" id="f-privacy">
+            <input type="checkbox" required class="mt-1 w-4 h-4 accent-[#E5323C] shrink-0" id="f-privacy" name="Datenschutz" value="Einwilligung erteilt">
             <span data-i18n="f_privacy">Ich habe die <a href="datenschutz.html" class="underline underline-offset-4 decoration-rot/60 hover:decoration-rot text-paper">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span>
           </label>
-          <button type="submit" class="btn btn-rot w-full justify-center px-7 py-4 text-base mt-8" data-i18n="f_submit">Anfrage senden</button>
+          <p class="fielderr" id="err-f-privacy" hidden></p>
+          <p class="form-note form-note--err mt-6" id="form-err" hidden></p>
+          <button type="submit" class="btn btn-rot w-full justify-center px-7 py-4 text-base mt-8" id="f-submit" data-i18n="f_submit">Anfrage senden</button>
           <p class="text-[12px] text-halb mt-4 text-center" data-i18n="f_note">Ihre Anfrage geht direkt an info@finanztime.com. Wir melden uns innerhalb von 24 Stunden.</p>
         </form>
+
+        <!-- Erfolgszustand, ersetzt das Formular nach dem Absenden -->
+        <div class="form-ok" id="form-ok" hidden>
+          <svg class="w-11 h-11 text-rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.3 2.4 2.4 4.6-5"/></svg>
+          <p class="display text-2xl font-medium" id="form-ok-title">Vielen Dank, Ihre Anfrage ist angekommen.</p>
+          <p class="text-mute mt-3" id="form-ok-text">Wir melden uns innerhalb von 24 Stunden bei Ihnen. Wenn es eilig ist, erreichen Sie uns unter 069-3535 9616.</p>
+        </div>
       </div>
 
       <!-- map (loads only after consent click) -->
@@ -1332,6 +1358,15 @@ de: {
   f_msg:'Ihre Nachricht', f_msg_ph:'Erzählen Sie uns kurz von Ihrem Vorhaben …',
   f_privacy:'Ich habe die <a href="datenschutz.html" class="underline underline-offset-4 decoration-rot/60 hover:decoration-rot text-paper">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.',
   f_submit:'Anfrage senden', f_note:'Ihre Anfrage geht direkt an info@finanztime.com. Wir melden uns innerhalb von 24 Stunden.',
+  err_name:'Bitte geben Sie Ihren Namen an.',
+  err_mail:'Bitte geben Sie eine gültige E-Mail-Adresse an.',
+  err_topic:'Bitte wählen Sie Ihr Anliegen aus.',
+  err_privacy:'Bitte bestätigen Sie die Datenschutzerklärung.',
+  f_sending:'Wird gesendet …',
+  f_ok_title:'Vielen Dank, Ihre Anfrage ist angekommen.',
+  f_ok_text:'Wir melden uns innerhalb von 24 Stunden bei Ihnen. Wenn es eilig ist, erreichen Sie uns unter 069-3535 9616.',
+  f_err:'Ihre Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut oder rufen Sie uns unter 069-3535 9616 an.',
+  f_err_rate:'Sie haben soeben schon eine Anfrage gesendet. Bitte warten Sie einen Moment oder rufen Sie uns unter 069-3535 9616 an.',
   ft_claim:'Persönliche Darlehensvermittlung mit Schwerpunkt Immobilienfinanzierung, seit über 30 Jahren in Frankfurt am Main verwurzelt.',
   ft_downloads:'Downloads', ft_dl1:'Checkliste Angestellte', ft_dl2:'Checkliste Selbständige', ft_dl3:'Checkliste Kaufobjekt', ft_dl_all:'Checkliste online abhaken',
   ft_contact:'Kontakt', ft_hours:'Mo bis Fr 09:00 bis 18:00 Uhr', ft_legal:'Rechtliches', ft_imprint:'Impressum', ft_privacy:'Datenschutzerklärung', ft_cookies:'Cookie-Einstellungen',
@@ -1437,6 +1472,15 @@ en: {
   f_msg:'Your message', f_msg_ph:'Tell us briefly about your plans …',
   f_privacy:'I have read the <a href="datenschutz.html" class="underline underline-offset-4 decoration-rot/60 hover:decoration-rot text-paper">privacy policy</a> and consent to the processing of my details for the purpose of handling this enquiry.',
   f_submit:'Send enquiry', f_note:'Your enquiry goes directly to info@finanztime.com. We get back to you within 24 hours.',
+  err_name:'Please enter your name.',
+  err_mail:'Please enter a valid e-mail address.',
+  err_topic:'Please select your enquiry type.',
+  err_privacy:'Please confirm the privacy policy.',
+  f_sending:'Sending …',
+  f_ok_title:'Thank you, your enquiry has arrived.',
+  f_ok_text:'We will get back to you within 24 hours. If it is urgent, call us on 069-3535 9616.',
+  f_err:'Your enquiry could not be sent just now. Please try again or call us on 069-3535 9616.',
+  f_err_rate:'You have just sent an enquiry. Please wait a moment or call us on 069-3535 9616.',
   ft_claim:'Personal loan brokerage focused on property financing, rooted in Frankfurt am Main for over 30 years.',
   ft_downloads:'Downloads', ft_dl1:'Checklist for employees', ft_dl2:'Checklist for the self-employed', ft_dl3:'Checklist for the property', ft_dl_all:'Tick off the checklist online',
   ft_contact:'Contact', ft_hours:'Mon to Fri 09:00 to 18:00', ft_legal:'Legal', ft_imprint:'Legal notice', ft_privacy:'Privacy policy', ft_cookies:'Cookie settings',
@@ -1542,6 +1586,15 @@ tr: {
   f_msg:'Mesajınız', f_msg_ph:'Projenizden kısaca bahsedin …',
   f_privacy:'<a href="datenschutz.html" class="underline underline-offset-4 decoration-rot/60 hover:decoration-rot text-paper">Gizlilik politikasını</a> okudum ve bilgilerimin talebimin işlenmesi amacıyla kullanılmasını kabul ediyorum.',
   f_submit:'Talep gönder', f_note:'Talebiniz doğrudan info@finanztime.com adresine gider. 24 saat içinde size dönüş yaparız.',
+  err_name:'Lütfen adınızı girin.',
+  err_mail:'Lütfen geçerli bir e-posta adresi girin.',
+  err_topic:'Lütfen talebinizi seçin.',
+  err_privacy:'Lütfen gizlilik politikasını onaylayın.',
+  f_sending:'Gönderiliyor …',
+  f_ok_title:'Teşekkürler, talebiniz bize ulaştı.',
+  f_ok_text:'24 saat içinde size dönüş yapacağız. Acil bir durumsa 069-3535 9616 numarasından bize ulaşabilirsiniz.',
+  f_err:'Talebiniz şu anda gönderilemedi. Lütfen tekrar deneyin veya 069-3535 9616 numarasından bizi arayın.',
+  f_err_rate:'Az önce zaten bir talep gönderdiniz. Lütfen biraz bekleyin veya 069-3535 9616 numarasından bizi arayın.',
   ft_claim:'Konut finansmanı odaklı kişisel kredi aracılığı, 30 yılı aşkın süredir Frankfurt am Main’da köklü.',
   ft_downloads:'İndirilenler', ft_dl1:'Çalışanlar için kontrol listesi', ft_dl2:'Serbest çalışanlar için kontrol listesi', ft_dl3:'Taşınmaz için kontrol listesi', ft_dl_all:'Kontrol listesini çevrimiçi işaretleyin',
   ft_contact:'İletişim', ft_hours:'Pzt ile Cum 09:00 ile 18:00', ft_legal:'Yasal', ft_imprint:'Künye', ft_privacy:'Gizlilik politikası', ft_cookies:'Çerez ayarları',
@@ -1584,6 +1637,7 @@ function applyLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
   buildTicker();
   if (window.repaintReviews) window.repaintReviews();
+  if (window.repaintForm) window.repaintForm();
   updateSceneName();
   updateOpenBadge();
   if (fcDone) renderFcResult();
@@ -1773,6 +1827,122 @@ document.getElementById('fc-result-cta').addEventListener('click', () => {
   const sel = document.getElementById('f-topic');
   if (sel) sel.value = 'Baufinanzierung';
 });
+
+/* ================================================================
+   KONTAKTFORMULAR: Pflichtfelder, Zeitfalle, Versand ueber /api/kontakt
+   Die eigentliche Spam-Abwehr sitzt serverseitig in api/kontakt.mjs,
+   hier geht es um verstaendliche Fehler und einen sauberen Sendezustand.
+================================================================ */
+(function () {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  const okPanel  = document.getElementById('form-ok');
+  const errPanel = document.getElementById('form-err');
+  const button   = document.getElementById('f-submit');
+  const tsField  = document.getElementById('f-ts');
+  if (tsField) tsField.value = String(Date.now());
+
+  const RULES = [
+    { id: 'f-name',    key: 'err_name',    ok: el => el.value.trim().length >= 2 },
+    { id: 'f-mail',    key: 'err_mail',    ok: el => /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(el.value.trim()) },
+    { id: 'f-topic',   key: 'err_topic',   ok: el => !!el.value },
+    { id: 'f-privacy', key: 'err_privacy', ok: el => el.checked },
+  ];
+
+  function box(id) { return document.getElementById('err-' + id); }
+
+  function clearError(id) {
+    const el = document.getElementById(id), b = box(id);
+    if (el) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+    if (b) { b.hidden = true; b.textContent = ''; delete b.dataset.key; }
+  }
+
+  function showError(id, key) {
+    const el = document.getElementById(id), b = box(id);
+    if (el) { el.setAttribute('aria-invalid', 'true'); if (b) el.setAttribute('aria-describedby', b.id); }
+    if (b) { b.dataset.key = key; b.textContent = I18N[LANG][key]; b.hidden = false; }
+  }
+
+  /* Sprachwechsel: sichtbare Meldungen neu beschriften */
+  window.repaintForm = function () {
+    const d = I18N[LANG];
+    document.querySelectorAll('.fielderr[data-key]').forEach(b => { b.textContent = d[b.dataset.key]; });
+    if (errPanel && errPanel.dataset.key) errPanel.textContent = d[errPanel.dataset.key];
+    const t = document.getElementById('form-ok-title'), x = document.getElementById('form-ok-text');
+    if (t) t.textContent = d.f_ok_title;
+    if (x) x.textContent = d.f_ok_text;
+    if (button && !button.disabled) button.textContent = d.f_submit;
+  };
+
+  function validate() {
+    let first = null;
+    RULES.forEach(r => {
+      const el = document.getElementById(r.id);
+      if (!el) return;
+      if (r.ok(el)) { clearError(r.id); }
+      else { showError(r.id, r.key); if (!first) first = el; }
+    });
+    return first;
+  }
+
+  RULES.forEach(r => {
+    const el = document.getElementById(r.id);
+    if (!el) return;
+    const revalidate = () => { if (el.hasAttribute('aria-invalid') && r.ok(el)) clearError(r.id); };
+    el.addEventListener('input', revalidate);
+    el.addEventListener('change', revalidate);
+  });
+
+  function fail(key) {
+    if (!errPanel) return;
+    errPanel.dataset.key = key;
+    errPanel.textContent = I18N[LANG][key];
+    errPanel.hidden = false;
+  }
+
+  function succeed(scroll) {
+    form.hidden = true;
+    if (okPanel) {
+      document.getElementById('form-ok-title').textContent = I18N[LANG].f_ok_title;
+      document.getElementById('form-ok-text').textContent  = I18N[LANG].f_ok_text;
+      okPanel.hidden = false;
+      okPanel.setAttribute('role', 'status');
+      if (scroll) okPanel.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (errPanel) { errPanel.hidden = true; delete errPanel.dataset.key; }
+
+    const first = validate();
+    if (first) { first.focus({ preventScroll: false }); return; }
+
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = I18N[LANG].f_sending;
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new URLSearchParams(new FormData(form)),
+      });
+      let data = null;
+      try { data = await res.json(); } catch (e) {}
+      if (res.ok && data && data.ok) { succeed(true); return; }
+      fail(res.status === 429 ? 'f_err_rate' : 'f_err');
+    } catch (e) {
+      fail('f_err');
+    }
+    button.disabled = false;
+    button.textContent = label;
+  });
+
+  /* Rueckkehr vom Versand ohne JavaScript (Redirect der Funktion) */
+  if (new URLSearchParams(location.search).has('gesendet')) succeed(false);
+})();
 
 /* ================================================================
    REVEAL / COUNTERS / NAV / FAQ

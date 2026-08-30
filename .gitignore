@@ -10,3 +10,5 @@ temporary screenshots/
 CLAUDE.md
 CLAUDE-2.md
 .vercel/
+.vercel
+.env*
