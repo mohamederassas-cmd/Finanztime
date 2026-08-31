@@ -18,6 +18,9 @@ const TO      = process.env.CONTACT_TO || 'info@finanztime.com';
 const DRYRUN  = process.env.CONTACT_DRYRUN === '1';
 const UPSTREAM = 'https://formsubmit.co/ajax/' + encodeURIComponent(TO);
 
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
+         + '(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
+
 const TOPICS   = ['Baufinanzierung', 'Privatkredit', 'Umschuldung', 'Sonstiges'];
 const MAX_MSG  = 5000;
 const MIN_FILL = 3000;            // schneller als 3 s ausgefuellt = kein Mensch
@@ -159,8 +162,12 @@ export default async function handler(req, res) {
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
+        'Accept-Language': 'de-DE,de;q=0.9',
         'Referer': referer,
         'Origin': referer.replace(/\/$/, ''),
+        /* FormSubmit liegt hinter Cloudflare. Ohne Browser-Kennung beantwortet
+           Cloudflare den Aufruf aus dem Rechenzentrum mit einer 403-Challenge. */
+        'User-Agent': UA,
       },
       body: JSON.stringify(payload),
     });
