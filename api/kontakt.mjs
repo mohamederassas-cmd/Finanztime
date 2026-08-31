@@ -4,22 +4,54 @@
  * Warum: Vorher zeigte das Formular direkt auf formsubmit.co/<Adresse>. Damit standen
  * Endpoint und Zieladresse im Quelltext, jeder Bot konnte ohne die Seite zu oeffnen
  * dorthin posten, und jede Pruefung im Browser war wirkungslos. Hier laufen die
- * Pruefungen serverseitig, erst danach geht die Anfrage an FormSubmit.
+ * Pruefungen serverseitig, erst danach geht die Anfrage raus.
  *
- * Umgebungsvariablen (beide optional):
+ * Versand: SMTP ueber das eigene Postfach bei IONOS. FormSubmit fiel raus, weil
+ * Cloudflare jeden Aufruf aus dem Vercel-Rechenzentrum mit einer Bot-Challenge
+ * (403 "Just a moment...") beantwortet, unabhaengig von Referer und User-Agent.
+ * Ueber das eigene Postfach gibt es ausserdem keinen Drittanbieter im Weg und
+ * SPF/DKIM passen, weil Absender und Mailserver zur Domain gehoeren.
+ *
+ * Umgebungsvariablen (in Vercel unter Settings > Environment Variables):
+ *   SMTP_USER        Postfach, z. B. info@finanztime.com   (Pflicht)
+ *   SMTP_PASS        Passwort dieses Postfachs             (Pflicht)
+ *   SMTP_HOST        Vorgabe smtp.ionos.de
+ *   SMTP_PORT        Vorgabe 465 (SSL). 587 schaltet auf STARTTLS um.
  *   CONTACT_TO       Zieladresse, Vorgabe info@finanztime.com
+ *   CONTACT_FROM     Absender, Vorgabe SMTP_USER. Muss dem Postfach gehoeren,
+ *                    sonst weist IONOS die Mail ab.
  *   CONTACT_DRYRUN   '1' = alles pruefen, aber nichts versenden (lokale Tests)
- *   CONTACT_REFERER  Referer, den FormSubmit sieht. Ohne Angabe die eigene Domain
- *                    aus dem Request. FormSubmit lehnt Aufrufe ohne Referer ab
- *                    ("Make sure you open this page through a web server").
  */
 
-const TO      = process.env.CONTACT_TO || 'info@finanztime.com';
-const DRYRUN  = process.env.CONTACT_DRYRUN === '1';
-const UPSTREAM = 'https://formsubmit.co/ajax/' + encodeURIComponent(TO);
+import nodemailer from 'nodemailer';
 
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
-         + '(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
+const TO        = process.env.CONTACT_TO || 'info@finanztime.com';
+const DRYRUN    = process.env.CONTACT_DRYRUN === '1';
+const SMTP_HOST = process.env.SMTP_HOST || 'smtp.ionos.de';
+const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
+const SMTP_USER = process.env.SMTP_USER || '';
+const SMTP_PASS = process.env.SMTP_PASS || '';
+const FROM      = process.env.CONTACT_FROM || SMTP_USER;
+
+/* Ein Transport pro Instanz, nicht pro Anfrage: so bleibt die Verbindung
+   zwischen zwei Aufrufen derselben Instanz bestehen. */
+let transport = null;
+function getTransport() {
+  if (!transport) {
+    transport = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port: SMTP_PORT,
+      secure: SMTP_PORT === 465,        // 465 = SSL, 587 = STARTTLS
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      pool: true,
+      maxConnections: 1,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
+    });
+  }
+  return transport;
+}
 
 const TOPICS   = ['Baufinanzierung', 'Privatkredit', 'Umschuldung', 'Sonstiges'];
 const MAX_MSG  = 5000;
@@ -136,62 +168,58 @@ export default async function handler(req, res) {
   // 5. Heuristik: zustellen, aber markieren
   const suspicious = spamScore(fields) >= 2;
 
-  const payload = {
-    _subject: (suspicious ? '[Spamverdacht] ' : '') + 'Neue Anfrage über finanztime.com',
-    _template: 'table',
-    Name: fields.name,
-    'E-Mail': fields.email,
-    Telefon: fields.phone || '(nicht angegeben)',
-    Anliegen: fields.topic,
-    Nachricht: fields.message || '(keine Nachricht)',
-    Datenschutz: fields.consent,
-  };
-  if (suspicious) payload.Hinweis = 'Automatische Spam-Prüfung hat diese Anfrage als auffällig eingestuft.';
+  /* ---------- Mail bauen ---------- */
+  const rows = [
+    ['Name',       fields.name],
+    ['E-Mail',     fields.email],
+    ['Telefon',    fields.phone || '(nicht angegeben)'],
+    ['Anliegen',   fields.topic],
+    ['Nachricht',  fields.message || '(keine Nachricht)'],
+    ['Einwilligung Datenschutz', fields.consent],
+  ];
+
+  const esc = v => String(v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const subject = (suspicious ? '[Spamverdacht] ' : '')
+    + `Neue Anfrage über finanztime.com: ${fields.topic}`;
+
+  const text = rows.map(([k, v]) => `${k}:\n${v}`).join('\n\n')
+    + (suspicious ? '\n\nHinweis: Die automatische Spam-Prüfung hat diese Anfrage als auffällig eingestuft.' : '');
+
+  const html = `<!DOCTYPE html><html lang="de"><body style="margin:0;padding:24px;background:#F2F4FE;font-family:Helvetica,Arial,sans-serif;color:#080C20;line-height:1.6">
+  <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:28px">
+    <p style="margin:0 0 20px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5A6BA8">Neue Anfrage über finanztime.com</p>
+    ${suspicious ? '<p style="margin:0 0 20px;padding:12px 14px;border-radius:8px;background:#FDECEC;color:#8A1F26;font-size:14px">Die automatische Spam-Prüfung hat diese Anfrage als auffällig eingestuft. Bitte vor einer Antwort kurz prüfen.</p>' : ''}
+    <table style="width:100%;border-collapse:collapse;font-size:15px">
+      ${rows.map(([k, v]) => `<tr>
+        <td style="padding:10px 0;border-bottom:1px solid #E4E8F7;color:#5A6BA8;vertical-align:top;width:38%">${esc(k)}</td>
+        <td style="padding:10px 0;border-bottom:1px solid #E4E8F7;white-space:pre-wrap">${esc(v)}</td>
+      </tr>`).join('')}
+    </table>
+    <p style="margin:20px 0 0;font-size:13px;color:#5A6BA8">Antworten Sie einfach auf diese Mail, sie geht direkt an ${esc(fields.email)}.</p>
+  </div>
+</body></html>`;
 
   if (DRYRUN) return done();
 
-  /* FormSubmit prueft den Referer und weist Aufrufe ohne ihn ab. Wir schicken die
-     eigene Domain mit, damit der Aufruf von Server zu Server durchgeht. */
-  const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
-  const host  = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
-  const referer = process.env.CONTACT_REFERER || (host ? `${proto}://${host}/` : 'https://finanztime.com/');
+  if (!SMTP_USER || !SMTP_PASS) {
+    console.error('[kontakt] SMTP_USER oder SMTP_PASS fehlt, es wurde nichts versendet.');
+    return send(res, 502, { ok: false, error: 'upstream' });
+  }
 
   try {
-    const upstream = await fetch(UPSTREAM, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        'Accept-Language': 'de-DE,de;q=0.9',
-        'Referer': referer,
-        'Origin': referer.replace(/\/$/, ''),
-        /* FormSubmit liegt hinter Cloudflare. Ohne Browser-Kennung beantwortet
-           Cloudflare den Aufruf aus dem Rechenzentrum mit einer 403-Challenge. */
-        'User-Agent': UA,
-      },
-      body: JSON.stringify(payload),
+    await getTransport().sendMail({
+      from: { name: 'Finanztime Website', address: FROM },
+      to: TO,
+      replyTo: { name: fields.name, address: fields.email },
+      subject,
+      text,
+      html,
     });
-
-    /* FormSubmit antwortet auch im Fehlerfall mit HTTP 200 und
-       {"success":"false", ...} - etwa solange das Formular nicht aktiviert ist.
-       Der Statuscode allein reicht deshalb nicht, sonst melden wir dem Besucher
-       einen Versand, der nie stattgefunden hat. */
-    const text = await upstream.text();
-    let ok = upstream.ok;
-    let message = '';
-    try {
-      const data = JSON.parse(text);
-      message = String(data.message || '');
-      if (data.success !== undefined) ok = String(data.success) === 'true';
-    } catch {
-      /* keine JSON-Antwort: beim Statuscode bleiben */
-    }
-    if (!ok) {
-      console.error('[kontakt] FormSubmit hat abgelehnt:', upstream.status, message || text.slice(0, 300));
-      return send(res, 502, { ok: false, error: 'upstream' });
-    }
   } catch (err) {
-    console.error('[kontakt] FormSubmit nicht erreichbar:', err?.message || err);
+    console.error('[kontakt] SMTP-Versand fehlgeschlagen:', err?.message || err);
     return send(res, 502, { ok: false, error: 'upstream' });
   }
 

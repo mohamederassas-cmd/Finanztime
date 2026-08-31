@@ -1,0 +1,10 @@
+{
+  "name": "finanztime-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Website Finanztime. Statische Seiten plus die Vercel-Funktion fuer das Kontaktformular.",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}
