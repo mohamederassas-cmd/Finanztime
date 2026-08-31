@@ -60,6 +60,22 @@ tailwind.config = {
   #beams-veil { position:fixed; inset:0; z-index:1; pointer-events:none;
     background:radial-gradient(120% 90% at 50% 0%, rgba(8,12,32,0) 0%, rgba(8,12,32,.3) 62%, rgba(8,12,32,.65) 100%); }
   #grain { position:fixed; inset:0; z-index:2; pointer-events:none; opacity:.05; mix-blend-mode:overlay; }
+  /* explicit size (canvas is a replaced element and would otherwise fall back to its
+     intrinsic 300x150) + its own compositor layer so scrolling never repaints them */
+  #beams, #beams-veil, #grain { width:100%; height:100%; transform:translateZ(0); backface-visibility:hidden; contain:paint; }
+
+  /* Mobile: a fixed layer that is blurred or blended gets re-composited on every
+     scroll frame -- that was the dragging/tearing. Drop the CSS blur and the blend
+     mode there, and pin the layers to the LARGE viewport height so the collapsing
+     browser URL bar cannot resize them mid-scroll either. */
+  @media (max-width: 900px), (pointer: coarse) {
+    #beams, #beams-veil, #grain {
+      inset:auto; top:0; left:0; width:100%;
+      height:100vh; height:100lvh;
+    }
+    #beams { filter:none; }
+    #grain { mix-blend-mode:normal; opacity:.03; }
+  }
   main, header, footer { position:relative; z-index:10; }
 
   /* ---------- typography ---------- */
@@ -1170,7 +1186,11 @@ tailwind.config = {
   const ctx = canvas.getContext('2d');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     || document.documentElement.classList.contains('shot');
-  const MINIMUM_BEAMS = 18;
+  // coarse pointer / small screen = phone: fewer beams, lighter blur, 30fps
+  const mobile = window.matchMedia('(max-width: 900px)').matches
+    || window.matchMedia('(pointer: coarse)').matches;
+  const MINIMUM_BEAMS = mobile ? 10 : 18;
+  const BLUR = mobile ? 24 : 22;   // mobile drops the CSS blur, so bake it in here
   const intensityOpacity = 1; // "strong"
   let beams = [], raf = 0, W = 0, H = 0;
 
@@ -1202,15 +1222,28 @@ tailwind.config = {
       pulseSpeed: 0.02 + Math.random() * 0.03,
     };
   }
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+  let lastW = 0, lastH = 0, resizeRaf = 0;
+  function resize(force) {
+    // Measure the canvas box itself, not window.innerHeight: on mobile the layer is
+    // pinned to 100lvh, so a collapsing URL bar leaves this untouched.
+    const r = canvas.getBoundingClientRect();
+    const w = Math.round(r.width) || window.innerWidth;
+    const h = Math.round(r.height) || window.innerHeight;
+    // Ignore pure height jitter on phones (URL bar showing/hiding). Rebuilding the
+    // beams there is what made the background jump while scrolling.
+    if (!force && w === lastW && (h === lastH || (mobile && Math.abs(h - lastH) < 200))) return;
+    lastW = w; lastH = h;
+    const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+    W = w; H = h;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const total = Math.floor(MINIMUM_BEAMS * 1.5);
     beams = Array.from({ length: total }, (_, i) => createBeam(i, total));
     if (reduced) drawFrame(); // one static frame
+  }
+  function onResize() {
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => { resizeRaf = 0; resize(false); });
   }
   function resetBeam(beam, index, total) {
     const column = index % 3;
@@ -1246,7 +1279,7 @@ tailwind.config = {
   function drawFrame() {
     mouseX += (mouseTargetX - mouseX) * 0.04;
     ctx.clearRect(0, 0, W, H);
-    ctx.filter = 'blur(22px)';
+    ctx.filter = 'blur(' + BLUR + 'px)';
     const total = beams.length;
     beams.forEach((beam, i) => {
       beam.y -= beam.speed;
@@ -1255,17 +1288,22 @@ tailwind.config = {
       drawBeam(beam);
     });
   }
-  function animate() {
-    drawFrame();
+  const FRAME_MS = mobile ? 33 : 0;  // 30fps on phones: leaves the compositor room to scroll
+  let lastFrame = 0;
+  function animate(t) {
     raf = requestAnimationFrame(animate);
+    if (FRAME_MS && t - lastFrame < FRAME_MS) return;
+    lastFrame = t || 0;
+    drawFrame();
   }
-  resize();
-  window.addEventListener('resize', resize);
+  resize(true);
+  window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('orientationchange', () => resize(true), { passive: true });
   if (!reduced) {
-    animate();
+    raf = requestAnimationFrame(animate);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) cancelAnimationFrame(raf);
-      else raf = requestAnimationFrame(animate);
+      else { lastFrame = 0; raf = requestAnimationFrame(animate); }
     });
   }
 })();
