@@ -7,8 +7,11 @@
  * Pruefungen serverseitig, erst danach geht die Anfrage an FormSubmit.
  *
  * Umgebungsvariablen (beide optional):
- *   CONTACT_TO      Zieladresse, Vorgabe info@finanztime.com
- *   CONTACT_DRYRUN  '1' = alles pruefen, aber nichts versenden (lokale Tests)
+ *   CONTACT_TO       Zieladresse, Vorgabe info@finanztime.com
+ *   CONTACT_DRYRUN   '1' = alles pruefen, aber nichts versenden (lokale Tests)
+ *   CONTACT_REFERER  Referer, den FormSubmit sieht. Ohne Angabe die eigene Domain
+ *                    aus dem Request. FormSubmit lehnt Aufrufe ohne Referer ab
+ *                    ("Make sure you open this page through a web server").
  */
 
 const TO      = process.env.CONTACT_TO || 'info@finanztime.com';
@@ -144,14 +147,44 @@ export default async function handler(req, res) {
 
   if (DRYRUN) return done();
 
+  /* FormSubmit prueft den Referer und weist Aufrufe ohne ihn ab. Wir schicken die
+     eigene Domain mit, damit der Aufruf von Server zu Server durchgeht. */
+  const proto = String(req.headers['x-forwarded-proto'] || 'https').split(',')[0].trim();
+  const host  = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  const referer = process.env.CONTACT_REFERER || (host ? `${proto}://${host}/` : 'https://finanztime.com/');
+
   try {
     const upstream = await fetch(UPSTREAM, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Referer': referer,
+        'Origin': referer.replace(/\/$/, ''),
+      },
       body: JSON.stringify(payload),
     });
-    if (!upstream.ok) return send(res, 502, { ok: false, error: 'upstream' });
-  } catch {
+
+    /* FormSubmit antwortet auch im Fehlerfall mit HTTP 200 und
+       {"success":"false", ...} - etwa solange das Formular nicht aktiviert ist.
+       Der Statuscode allein reicht deshalb nicht, sonst melden wir dem Besucher
+       einen Versand, der nie stattgefunden hat. */
+    const text = await upstream.text();
+    let ok = upstream.ok;
+    let message = '';
+    try {
+      const data = JSON.parse(text);
+      message = String(data.message || '');
+      if (data.success !== undefined) ok = String(data.success) === 'true';
+    } catch {
+      /* keine JSON-Antwort: beim Statuscode bleiben */
+    }
+    if (!ok) {
+      console.error('[kontakt] FormSubmit hat abgelehnt:', upstream.status, message || text.slice(0, 300));
+      return send(res, 502, { ok: false, error: 'upstream' });
+    }
+  } catch (err) {
+    console.error('[kontakt] FormSubmit nicht erreichbar:', err?.message || err);
     return send(res, 502, { ok: false, error: 'upstream' });
   }
 
